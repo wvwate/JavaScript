@@ -35,8 +35,10 @@ CLI - Command Line Inteface -  інтерфейс
 передачею додаткових параметрів. Зазвичай,
 застособами Терміналу (povershell,bash)
 Наприклад,
-git config --global user.name "Ваше Ім'я"
-git config --global user.email "your.email@example.com"
+
+git config --global user.name "wwwate"
+git config --global user.email "999wwwate@gmail.com"
+
   git - назва программи (git.exe)
   все інше - параметри, що є суттю CLI
 деталі - https://git-scm.com/cheat-sheet
@@ -64,3 +66,14 @@ git commit -m "Назва коміту"
 вибераємо "Publish to GitHub"
 перше натиснення може запросити авторизацію,
 тоді треба буде натиснути другий раз
+----------------
+Потенційні проблеми:
+- забули ввести user.name, user.email 
+ при цьому виникає проблема, що репозиторій створюєтся,
+ але звязок з ним не встановлюется. Після налаштування
+ user.name, user.email операція завершується помилкою
+ "такий репозиторій вже існує"
+ В такому разі заходімо до GitHub у браузери та
+ = копіюемо адресу (remote), вставляємо в студії
+  на її запит 
+= якщо попередній пункт  
