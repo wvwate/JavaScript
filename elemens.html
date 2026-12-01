@@ -14,6 +14,7 @@
     <button onclick="divide()">/</button>
     <button onclick="multiply()">*</button>
     <button onclick="power()">**</button>
+    <button onclick="calculateAll()">=</button>
     <span id="result"></span>
     <p>
         найпростиший спосиб взаємодіяти з елементим - 
@@ -49,6 +50,16 @@
             var y = Number(num2.value);
             result.innerText = `${x} ** ${y} = ${Math.pow(x, y)}`;
         }
+        function calculateAll() {
+    var x = Number(num1.value);
+    var y = Number(num2.value);
+    result.innerText =
+        `${x} + ${y} = ${x + y}\n` +
+        `${x} - ${y} = ${x - y}\n` +
+        `${x} * ${y} = ${x * y}\n` +
+        `${x} / ${y} = ${x / y}\n` +
+        `${x} ** ${y} = ${Math.pow(x, y)}`;
+}
         /*
         індженерний (експонеційний) формат чисел
         1.23ЕЗ
