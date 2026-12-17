@@ -31,3 +31,10 @@ function create(){
     div3.innerHTML +=" --- ";//"\uf8ff"
     }
 }
+function table() {
+    var n = Number(input1.value);
+    div4.innerHTML = "";
+    for(let i = 1; i <= 10; i++) {
+        div4.innerHTML += `${n} x ${i} = ${n * i}<br>`;
+    }
+}
