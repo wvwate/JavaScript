@@ -35,3 +35,43 @@ if(!gate){
      gate.style['margin-left'] = gatesLeft + 'px';
      setTimeout(moveGates, 10);
 }
+ document.addEventListener('keydown', function(e) {
+    if(ballTop == 400) moveBall();
+    
+    else if (e.keyCode == 13){
+    ballVeocity = 2;
+    moveBall();
+        
+    }
+    if(e.keyCode == 32) {
+        ballVeocity = 4                                                ;
+    moveBall();
+    }
+ });
+
+ let ballTop = 400;
+ let ballVeocity = 2;
+
+ function moveBall(){
+    ballTop -= ballVeocity;
+    if( ballTop < 0 ) {/* */
+    if(gatesLeft < 500 && gatesLeft > 400){
+            alert("GOOOOL");
+            
+        }
+        else {
+            alert("MISS");
+            
+        }
+        ballTop = 400;
+    }
+ else {
+const  ball = document.getElementById ('ball')
+if(!ball){
+    alert("id='ball'  not found");
+    return;
+}
+     ball.style['margin-top'] = ballTop + 'px';
+     setTimeout(moveBall, 10);
+}
+}
