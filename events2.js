@@ -1,79 +1,86 @@
-/*життевий цикл (програми) - послідовність етапів, що їх
-проходить программа протягом роботи: від початку(старту)
+/* Життєвий цикл (програми) - послідовність етапів, що їх
+проходить програма протягом роботи: від початку (старту) 
 до завершення.
 Формування сторінки у браузері проходить декілька етапів:
-завантаженя, виконання HTML, побудова проеставлення(
-розрахунок кординат всіх елементів). Особливость ще й 
-у тому,що скрипти виконується у тому порядку, в якому
+завантаження, виконання HTML, побудова представлення (
+розрахунок координат всіх елементів). Особливість ще й 
+у тому, що скрипти виконуються у тому порядку, в якому 
 вони зазначені в HTML. Зокрема, якщо скрипт знаходиться
-До того, як інший елемент, цей скрипт "не бачить" цього
-елемента. Тому 
-а) скрипти розміщюють у самому кінці, перед закриттям </body>
-б) звертення до елементів починають тоді, коли подається
-подія життевого циклу про готовність вього документу */
+ДО того, як інший елемент, цей скрипт "не бачить" цього
+елемента. Тому
+а) скрипти розміщують у самому кінці, перед закриттям </body>
+б) звернення до елементів починають тоді, коли подається
+   подія життєвого циклу про готовність всього документу */ 
 
-document.addEventListener('DOMContentLoaded', function(){
-/* В обробнику даної події доступні всі елементи сторінки,
-незалежно від порядку їх оголошення. */
-     moveGates();
-})
+document.addEventListener('DOMContentLoaded', function() {
+    /* В обробнику даної події доступні всі елементи сторінки,
+    незалежно від порядку їх оголошення.  */
+    moveGates();
+});
+
 let gatesLeft = 450;
 let gatesVelocity = 2;
 
 function moveGates() {
-gatesLeft += gatesVelocity;
-if(gatesLeft >= 890 || gatesLeft <= 10){
-    gatesVelocity = -gatesVelocity
+    gatesLeft += gatesVelocity;
+    if( gatesLeft >= 890 || gatesLeft <= 10 ) {
+        gatesVelocity = -gatesVelocity;
+    }
+    // прямий доступ до елементів по id вважається ненадійним
+    // рекомендується здійснювати пошук і перевірку
+    const gate = document.getElementById('gates');
+    if(!gate) {
+        alert("id='gates' not found");
+        return;
+    }
+    gate.style['margin-left'] = gatesLeft + 'px';
+    gate.style['margin-top'] = Math.sqrt( Math.abs(gatesLeft - 400) ) * 5 + 10 + 'px';
+    gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
+    setTimeout(moveGates, 20);
 }
-/*прямий доступ до елементів по ID вважається ненадійним
-рекомендується здійснювати пошук і перевірку */
-const gate = document.getElementById ('gates')
-if(!gate){
-    alert("id='gates'  not found");
-    return;
-}
-     gate.style['margin-left'] = gatesLeft + 'px';
-     gate.style['margin-left'] =Math.abs(gatesLeft - 400) * 5 +'px';
-     gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
-     setTimeout(moveGates, 20);
-}
- document.addEventListener('keydown', function(e) {
-    if(ballTop == 400) moveBall();
+
+document.addEventListener('keydown', function(e) {
+    if(ballTop == 400) {
+        if(e.keyCode == 32) {  // натиснено пробіл    
+            ballVelocity = 2;    
+            moveBall();        
+        }
+        else if(e.keyCode == 13) {  // натиснено Enter
+            ballVelocity = 4;
+            moveBall(); 
+        }
+    }
     
-    else if (e.keyCode == 13){
-    ballVeocity = 2;
-    moveBall();
-        
-    }
-    if(e.keyCode == 32) {
-        ballVeocity = 4                                                ;
-    moveBall();
-    }
- });
+    // console.log(e);
+});
 
- let ballTop = 400;
- let ballVeocity = 2;
+let ballTop = 400;
+let ballVelocity = 2;
 
- function moveBall(){
-    ballTop -= ballVeocity;
-    if( ballTop < 0 ) {/* */
-    if(gatesLeft < 500 && gatesLeft > 400){
-            alert("GOOOOL");
-            
+function moveBall() {
+    ballTop -= ballVelocity;
+    if( ballTop < 0 ) {  // Висота контакту з воротами
+        if(gatesLeft < 500 && gatesLeft > 400) {
+            alert("GOOOL");
         }
         else {
-            alert("MISS");
-            
+            alert("LOOOSE");
         }
         ballTop = 400;
+        ball.style['margin-top'] = ballTop + 'px';
     }
- else {
-const  ball = document.getElementById ('ball')
-if(!ball){
-    alert("id='ball'  not found");
-    return;
+    else {
+        const ball = document.getElementById('ball');
+        if(!ball) {
+            alert("id='ball' not found");
+            return;
+        }
+        ball.style['margin-top'] = ballTop + 'px';
+        setTimeout(moveBall, 20);  
+    }
 }
-     ball.style['margin-top'] = ballTop + 'px';
-     setTimeout(moveBall, 10);
-}
-}
+/*
+Д.З. До гри "влуч у ворота" додати статистику 
+спроб: кількість влучань, кількість промахів
+* розширити статистику на різні "сили" ударів
+*/
