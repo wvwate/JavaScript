@@ -33,7 +33,9 @@ if(!gate){
     return;
 }
      gate.style['margin-left'] = gatesLeft + 'px';
-     setTimeout(moveGates, 10);
+     gate.style['margin-left'] =Math.abs(gatesLeft - 400) * 5 +'px';
+     gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
+     setTimeout(moveGates, 20);
 }
  document.addEventListener('keydown', function(e) {
     if(ballTop == 400) moveBall();
