@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,42 +43,60 @@
     <div 
         style="width:100px;height:100px;border:1px solid black"
         id="block3">Не наводься на мене</div>  
-          <div 
-        style="width:900px;height:500px;border:1px solid black"
-        >
+
+    <div id="counter" style="margin:20px 0;font-weight:bold;"></div>
+
+    <div style="width:900px;height:500px;border:1px solid black">
         <div 
-        style=" margin: 100px 0 0 100px;width:50px;height:50px;border-radius:50%;background-color: blue;"
-        id="block4" ></div>
-    </div>
-
+          style="margin:100px 0 0 100px;width:50px;height:50px;border-radius:50%;background-color: blue;"
+          id="block4"></div>  
+    </div>       
     <script>
-        let interval = 2000;
+        const START_INTERVAL = 2000; // початковий інтервал
+        const STEP = 100;            // на скільки зменшується за одне влучення
 
-            block4.onclick = function(){
-                alert("+1")
-                interval -=100;
-            };
-        function move  (){
-                let x = Math.round (Math.random() * 850);
-                let y = Math.round (Math.random() * 450);
-                block4.style.margin = `${y}px 0 0 ${x}px`;
-            setTimeout(move,interval);
+        let interval = START_INTERVAL;
+
+        // Виводить, скільки влучень залишилось, і змінює розмір напису
+        function showCounter() {
+            const hitsLeft = interval / STEP;
+            const totalHits = START_INTERVAL / STEP;
+
+            counter.textContent = `Залишилось влучень до перемоги: ${hitsLeft}`;
+            // чим менше влучень лишається, тим більший напис
+            counter.style.fontSize = `${16 + (totalHits - hitsLeft) * 2}px`;
+        }
+
+        block4.onclick = function() {
+            interval -= STEP;
+
+            if (interval <= 0) {
+                alert("Ви виграли");
+                interval = START_INTERVAL;
             }
-            
-            move();
+
+            showCounter();
+        };
+
+        function move() {
+            let x = Math.round( Math.random() * 850 );
+            let y = Math.round( Math.random() * 450 );
+            block4.style.margin = `${y}px 0 0 ${x}px`;
+            setTimeout(move, interval);
+        }
+
+        showCounter();
+        move();
         
         block2.onmouseenter = function() {
             alert("On Mouse Enter detected");
         }
         block3.addEventListener('mouseenter',function() {
-            block3.style['background'] = "url('angry.png') no-repeat center/cover";
+            block3.style['background'] = "url('angry.webp') no-repeat center/cover";
         });
         block3.onmouseleave = function() {
             block3.style['background'] = "none";
-            
         }
     </script>    
 </body>
 </html>
-
-
