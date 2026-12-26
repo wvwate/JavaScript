@@ -11,16 +11,17 @@
 а) скрипти розміщують у самому кінці, перед закриттям </body>
 б) звернення до елементів починають тоді, коли подається
    подія життєвого циклу про готовність всього документу */ 
-
+ 
 document.addEventListener('DOMContentLoaded', function() {
     /* В обробнику даної події доступні всі елементи сторінки,
     незалежно від порядку їх оголошення.  */
+    createStats();
     moveGates();
 });
-
+ 
 let gatesLeft = 450;
 let gatesVelocity = 2;
-
+ 
 function moveGates() {
     gatesLeft += gatesVelocity;
     if( gatesLeft >= 890 || gatesLeft <= 10 ) {
@@ -38,47 +39,99 @@ function moveGates() {
     gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
     setTimeout(moveGates, 20);
 }
-
-document.addEventListener('keydown', function(e) {
-    if(ballTop == 400) {
-        if(e.keyCode == 32) {  // натиснено пробіл    
-            ballVelocity = 2;    
-            moveBall();        
-        }
-        else if(e.keyCode == 13) {  // натиснено Enter
-            ballVelocity = 4;
-            moveBall(); 
-        }
+ 
+/* ---------- Статистика ---------- */
+ 
+// окремий лічильник для кожної "сили" удару
+const stats = {
+    weak:   { name: 'Слабкий (пробіл)', hits: 0, misses: 0 },
+    strong: { name: 'Сильний (Enter)',  hits: 0, misses: 0 }
+};
+ 
+// сила поточного удару: 'weak' або 'strong'
+let shotType = 'weak';
+ 
+// створюємо блок статистики, щоб не змінювати HTML
+function createStats() {
+    const block = document.createElement('div');
+    block.id = 'stats';
+    block.style.cssText = 'position: fixed; left: 10px; bottom: 10px; ' +
+        'padding: 10px; border: 1px solid black; background: white; ' +
+        'color: black; font-family: sans-serif;';
+    document.body.appendChild(block);
+    showStats();
+}
+ 
+// рядок статистики: спроби, влучання, промахи, відсоток
+function statsLine(name, hits, misses) {
+    const total = hits + misses;
+    const percent = total > 0 ? Math.round(hits / total * 100) : 0;
+    return `${name}: спроб ${total}, влучань ${hits}, ` +
+           `промахів ${misses}, точність ${percent}%`;
+}
+ 
+function showStats() {
+    const block = document.getElementById('stats');
+    if(!block) {
+        alert("id='stats' not found");
+        return;
     }
-    
-    // console.log(e);
-});
-
+    const weak = stats.weak;
+    const strong = stats.strong;
+    block.innerText = [
+        statsLine('Всього', weak.hits + strong.hits, weak.misses + strong.misses),
+        statsLine(weak.name, weak.hits, weak.misses),
+        statsLine(strong.name, strong.hits, strong.misses)
+    ].join('\n');
+}
+ 
+/* ---------- М'яч ---------- */
+ 
 let ballTop = 400;
 let ballVelocity = 2;
-
+ 
+document.addEventListener('keydown', function(e) {
+    if(ballTop == 400) {
+        if(e.keyCode == 32) {  // натиснено пробіл
+            e.preventDefault();  // щоб сторінка не прокручувалась
+            shotType = 'weak';
+            ballVelocity = 2;
+            moveBall();
+        }
+        else if(e.keyCode == 13) {  // натиснено Enter
+            shotType = 'strong';
+            ballVelocity = 4;
+            moveBall();
+        }
+    }
+});
+ 
 function moveBall() {
+    const ball = document.getElementById('ball');
+    if(!ball) {
+        alert("id='ball' not found");
+        return;
+    }
     ballTop -= ballVelocity;
     if( ballTop < 0 ) {  // Висота контакту з воротами
-        if(gatesLeft < 500 && gatesLeft > 400) {
-            alert("GOOOL");
+        const isGoal = gatesLeft < 500 && gatesLeft > 400;
+        if(isGoal) {
+            stats[shotType].hits += 1;
         }
         else {
-            alert("LOOOSE");
+            stats[shotType].misses += 1;
         }
+        showStats();
         ballTop = 400;
         ball.style['margin-top'] = ballTop + 'px';
+        alert(isGoal ? "GOOOL" : "LOOOSE");
     }
     else {
-        const ball = document.getElementById('ball');
-        if(!ball) {
-            alert("id='ball' not found");
-            return;
-        }
         ball.style['margin-top'] = ballTop + 'px';
-        setTimeout(moveBall, 20);  
+        setTimeout(moveBall, 20);
     }
 }
+ 
 /*
 Д.З. До гри "влуч у ворота" додати статистику 
 спроб: кількість влучань, кількість промахів
