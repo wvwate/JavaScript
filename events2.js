@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
     /* В обробнику даної події доступні всі елементи сторінки,
     незалежно від порядку їх оголошення.  */
     createStats();
+    createMetrics();
     moveGates();
 });
  
@@ -37,7 +38,37 @@ function moveGates() {
     gate.style['margin-left'] = gatesLeft + 'px';
     gate.style['margin-top'] = Math.sqrt( Math.abs(gatesLeft - 400) ) * 5 + 10 + 'px';
     gate.innerText = `${gate.offsetLeft}; ${gate.offsetTop}`;
+    showMetrics(gate);
     setTimeout(moveGates, 20);
+}
+ 
+/* ---------- Метрики елемента gates ---------- */
+ 
+const metricNames = [
+    'offsetLeft', 'offsetTop', 'offsetWidth', 'offsetHeight',
+    'clientLeft', 'clientTop', 'clientWidth', 'clientHeight',
+    'scrollLeft', 'scrollTop', 'scrollWidth', 'scrollHeight'
+];
+ 
+// окремий блок поза "полем" гри
+function createMetrics() {
+    const block = document.createElement('div');
+    block.id = 'metrics';
+    block.style.cssText = 'position: fixed; right: 10px; bottom: 10px; ' +
+        'padding: 10px; border: 1px solid black; background: white; ' +
+        'color: black; font-family: monospace;';
+    document.body.appendChild(block);
+}
+ 
+function showMetrics(element) {
+    const block = document.getElementById('metrics');
+    if(!block) {
+        alert("id='metrics' not found");
+        return;
+    }
+    block.innerText = metricNames
+        .map(name => `${name} = ${element[name]}`)
+        .join('\n');
 }
  
 /* ---------- Статистика ---------- */
